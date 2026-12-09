@@ -1,6 +1,41 @@
 # syntria-hackaton
 Sincronización e inteligencia operacional.
 
+## Claves y servicios externos
+
+El laboratorio funciona completo en modo mock, sin claves ni red externa. Todo servicio externo es opt-in. Las claves van solo en `.env` (excluido de Git); `.env.example` lleva los nombres sin valores.
+
+### Variables de entorno
+
+| Variable | Obligatoria | Uso |
+|---|---|---|
+| `APP_ENV` | sí | `local` |
+| `DATA_MODE` | sí | `synthetic` (único modo soportado en MVP) |
+| `DATABASE_URL` | sí | conexión PostgreSQL/PostGIS del Compose |
+| `APP_TIMEZONE` | sí | `UTC` |
+| `AI_PROVIDER` | sí | `mock` (default), `openai` o `gemini` |
+| `AI_MODEL` | solo con proveedor externo | modelo del proveedor elegido |
+| `OPENAI_API_KEY` | solo con `AI_PROVIDER=openai` | API de OpenAI |
+| `GEMINI_API_KEY` | solo con `AI_PROVIDER=gemini` | API de Gemini |
+| `FRESHNESS_*` | no | overrides de umbrales de frescura (ver design §6.1) |
+
+OpenAI y Gemini requieren cuenta de API propia y generan costo por uso; una suscripción de chat no da acceso a la API. Nunca enviar telemetría identificable, secretos ni documentos internos.
+
+### Fuentes de datos externas
+
+| Servicio | Requiere clave | Estado para el MVP |
+|---|---|---|
+| SMN WRF (AWS S3 público) | no | usable; CC BY 2.5 AR, citar atribución |
+| IGN / Argenmap (WMS/WFS) | no | usable para visualización y referencia |
+| OpenStreetMap | no | usable; ODbL, atribución obligatoria |
+| DPV Neuquén `WSESTADORUTAS` | a confirmar | licencia y permiso de automatización no verificados |
+| Neuquén Informa RSS | no | usable como fuente contextual; reutilización a confirmar |
+| Vialidad Nacional | — | sin API pública confirmada; secundaria |
+| Waze for Cities | sí, solo socios aprobados | fuera del MVP |
+| Telemetría corporativa | autorización corporativa | no disponible; se usa telemetría sintética |
+
+En el laboratorio todas las fuentes se representan con fixtures; ningún endpoint ni licencia fue probado nuevamente (ver `openspec/changes/data-platform/sources.md`).
+
 
 # SYNTRIA — Investigación profunda para pronóstico de ETA de transporte de arena en Vaca Muerta
 
