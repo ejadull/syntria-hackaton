@@ -28,7 +28,7 @@ Todas pendientes. Cada tarea independiente produce un artefacto verificable por 
 | B07 | A08,B03,B05,B06 | API de consulta, incluido /v1/trips/{id}/forecasts | pruebas de contrato, errores y trazabilidad; línea de tiempo con evidencia por revisión |
 | B08 | B01,B02,B03,B05,B06,B07 | Integración Compose | arranque local, seed, consulta y reinicio con persistencia |
 | B09 | B08,A05,A07,B10,B11 | QA final y documentación | checklist de seguridad, pruebas e informe de limitaciones |
-| B10 | B07,A11 | Frontend Angular Control Tower (solo lectura) | muestra ETA P50, intervalo, confianza, evidencia y revisiones; sin acciones de despacho ni reprogramación |
+| B10 | B07,A11 | Frontend React Control Tower (web/) (solo lectura) | muestra ETA P50, intervalo, confianza, evidencia y revisiones; sin acciones de despacho ni reprogramación |
 | B11 | B08,B10,A10 | Comando de demo end-to-end | un comando reproduce el escenario: baseline → clima/estado vial → evento RSS → recálculo visible en Control Tower |
 
 ## Orden de implementación

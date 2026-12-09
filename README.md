@@ -192,7 +192,7 @@ La solución puede implementarse sin integración de escritura con sistemas oper
 
 Para el mapa, usaría **IGN como referencia cartográfica institucional** y un grafo de OSM o un grafo corporativo validado para el cálculo interno. Esto evita confundir “mapa oficial” con “motor de routing”. IGN publica WMS/WFS y Argenmap; OSM ofrece mayor detalle vial pero requiere cumplir ODbL y aceptar que no existe garantía de completitud. citeturn961042search3turn566364search0
 
-En la primera versión propondría PostgreSQL/PostGIS para eventos y geometrías, un servicio Python para features/modelos y un frontend Angular para la torre de control. No se necesita microservicios complejos para la hackathon; la separación importante es lógica: **ingesta → calidad → contexto → predicción → presentación**.
+En la primera versión propondría PostgreSQL/PostGIS para eventos y geometrías, un servicio Python para features/modelos y un frontend React (Vite + Tailwind + Recharts, carpeta `web/`) para la torre de control. No se necesita microservicios complejos para la hackathon; la separación importante es lógica: **ingesta → calidad → contexto → predicción → presentación**.
 
 La interfaz debería permitir seleccionar una carga ya planificada y mostrar el estado temporal del pronóstico: ETA inicial, revisiones posteriores, intervalo de confianza y eventos que explicaron cada cambio. No incluiría botones “despachar”, “adelantar carga” o “reprogramar etapa”; esos flujos pertenecen a sistemas operacionales y quedan deliberadamente fuera de este MVP.
 
